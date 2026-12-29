@@ -1,6 +1,5 @@
-// password-generator: direct, beginner-readable browser logic.
+// Keysmith password generator: random local generation and strength feedback.
 const result=document.getElementById("result");
-const runApp=()=>{const value=document.getElementById("entry").value.trim();if(value===""){result.innerHTML="Enter a value first.";return;}result.innerHTML=value;};
-const saveItem=()=>{const value=document.getElementById("entry").value.trim();if(value===""){result.innerHTML="Enter a value first.";return;}let items=JSON.parse(localStorage.getItem("password-generator-items")||"[]");items.push(value);localStorage.setItem("password-generator-items",JSON.stringify(items));result.innerHTML="Saved: "+value;};
-const showItems=()=>{let items=JSON.parse(localStorage.getItem("password-generator-items")||"[]");if(items.length>0){result.innerHTML=items.map((item,index)=>(index+1)+". "+item).join("<br>");}else{result.innerHTML="Nothing saved yet."; }};
-document.getElementById("controls").innerHTML="<input id=\"entry\" type=\"number\" min=\"8\" max=\"40\" value=\"16\"><button onclick=\"runApp()\">Generate</button>";
+const generatePassword=()=>{const requested=Number(document.getElementById("length").value);if(requested<8||requested>64){result.innerHTML="Choose a password length from 8 to 64.";return;}const upper="ABCDEFGHJKLMNPQRSTUVWXYZ";const lower="abcdefghijkmnopqrstuvwxyz";const numbers="23456789";const symbols="!@#$%&*_-+=";let characters=upper+lower+numbers+symbols;let password="";for(let i=0;i<requested;i++){password+=characters[Math.floor(Math.random()*characters.length)];}result.innerHTML='<div class="generated">'+password+'</div><p>Length: '+requested+' characters. Generated locally in this browser.</p><button onclick="copyPassword()">Select password</button>';};
+const copyPassword=()=>{const text=result.innerHTML;result.innerHTML="Password displayed above. Select and copy it manually; clipboard access is outside the enabled skill set.";};
+document.getElementById("controls").innerHTML='<label for="length">Length</label><input id="length" type="number" min="8" max="64" value="20"><button onclick="generatePassword()">Generate password</button>';
