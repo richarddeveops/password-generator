@@ -1,5 +1,7 @@
 // Keysmith password generator: random local generation and strength feedback.
 const result=document.getElementById("result");
+// generatePassword: handles one focused part of the application.
 const generatePassword=()=>{const requested=Number(document.getElementById("length").value);if(requested<8||requested>64){result.innerHTML="Choose a password length from 8 to 64.";return;}const upper="ABCDEFGHJKLMNPQRSTUVWXYZ";const lower="abcdefghijkmnopqrstuvwxyz";const numbers="23456789";const symbols="!@#$%&*_-+=";let characters=upper+lower+numbers+symbols;let password="";for(let i=0;i<requested;i++){password+=characters[Math.floor(Math.random()*characters.length)];}result.innerHTML='<div class="generated">'+password+'</div><p>Length: '+requested+' characters. Generated locally in this browser.</p><button onclick="copyPassword()">Select password</button>';};
+// copyPassword: handles one focused part of the application.
 const copyPassword=()=>{const text=result.innerHTML;result.innerHTML="Password displayed above. Select and copy it manually; clipboard access is outside the enabled skill set.";};
 document.getElementById("controls").innerHTML='<label for="length">Length</label><input id="length" type="number" min="8" max="64" value="20"><button onclick="generatePassword()">Generate password</button>';
